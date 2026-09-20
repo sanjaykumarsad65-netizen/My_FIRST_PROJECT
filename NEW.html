@@ -3,32 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Tic Tac Toe</title>
+    <meta name="theme-color" content="#10161d">
+    <title>Gridline | Tic Tac Toe</title>
     <link rel="stylesheet" href="NEWCSS.css">
 </head>
 <body>
-
-<div class="container">
-    <h1 id="title">Tic_Tac_Toe</h1>
-
-    <div id="status">Player X's Turn</div>
-
-    <div class="board">
-        <div class="cell" data-index="0"></div>
-        <div class="cell" data-index="1"></div>
-        <div class="cell" data-index="2"></div>
-        <div class="cell" data-index="3"></div>
-        <div class="cell" data-index="4"></div>
-        <div class="cell" data-index="5"></div>
-        <div class="cell" data-index="6"></div>
-        <div class="cell" data-index="7"></div>
-        <div class="cell" data-index="8"></div>
-    </div>
-
-    <button id="restartBtn">New Game</button>
-</div>
-
+<main class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="#game" aria-label="Gridline home"><span class="brand-mark">+</span><span>GRIDLINE</span></a>
+        <div class="eyebrow">CLASSIC STRATEGY / 01</div>
+        <button class="icon-button" id="soundBtn" type="button" aria-pressed="true" title="Toggle sound">Sound: on</button>
+    </header>
+    <section class="hero" id="game">
+        <div><p class="kicker">A sharper take on a timeless duel</p><h1>Make your<br><em>move.</em></h1></div>
+        <p class="hero-copy">Read the grid. Own the center.<br>Leave no opening.</p>
+    </section>
+    <section class="game-layout" aria-label="Tic tac toe game">
+        <aside class="panel setup-panel">
+            <div class="panel-heading"><span class="section-label">MATCH SETUP</span><span class="live-dot">LIVE</span></div>
+            <label class="field-label" for="modeSelect">Play mode</label>
+            <select class="select-control" id="modeSelect"><option value="local">Local duel</option><option value="cpu">Vs. computer</option></select>
+            <div class="player-fields">
+                <label class="field-label" for="playerX">Player X</label><input class="text-control" id="playerX" type="text" maxlength="14" value="You">
+                <label class="field-label" for="playerO">Player O</label><input class="text-control" id="playerO" type="text" maxlength="14" value="Challenger">
+            </div>
+            <div class="tip-box"><span class="tip-number">01</span><p>Three marks in a row wins the round. First to five owns the match.</p></div>
+        </aside>
+        <section class="panel board-panel">
+            <div class="match-meta"><span id="roundLabel">ROUND 01</span><span id="turnLabel">YOUR TURN / X</span></div>
+            <div class="status-line" id="status" aria-live="polite">Your turn</div>
+            <div class="board" role="grid" aria-label="Tic tac toe board">
+                <button class="cell" data-index="0" type="button" role="gridcell" aria-label="Empty cell"></button><button class="cell" data-index="1" type="button" role="gridcell" aria-label="Empty cell"></button><button class="cell" data-index="2" type="button" role="gridcell" aria-label="Empty cell"></button>
+                <button class="cell" data-index="3" type="button" role="gridcell" aria-label="Empty cell"></button><button class="cell" data-index="4" type="button" role="gridcell" aria-label="Empty cell"></button><button class="cell" data-index="5" type="button" role="gridcell" aria-label="Empty cell"></button>
+                <button class="cell" data-index="6" type="button" role="gridcell" aria-label="Empty cell"></button><button class="cell" data-index="7" type="button" role="gridcell" aria-label="Empty cell"></button><button class="cell" data-index="8" type="button" role="gridcell" aria-label="Empty cell"></button>
+            </div>
+            <div class="board-actions"><button class="primary-button" id="restartBtn" type="button">New round <span>R</span></button><button class="text-button" id="resetMatchBtn" type="button">Reset match</button></div>
+        </section>
+        <aside class="panel score-panel">
+            <div class="panel-heading"><span class="section-label">MATCH SCORE</span><span class="round-count" id="roundCount">0 rounds</span></div>
+            <div class="score-row active-score" id="scoreXRow"><span class="player-badge x-badge">X</span><span class="score-name" id="scoreXName">You</span><strong id="scoreX">0</strong></div>
+            <div class="score-row" id="scoreORow"><span class="player-badge o-badge">O</span><span class="score-name" id="scoreOName">Challenger</span><strong id="scoreO">0</strong></div>
+            <div class="draw-row"><span>Draws</span><strong id="drawScore">0</strong></div>
+            <div class="history-heading"><span class="section-label">ROUND LOG</span></div>
+            <ol class="history-list" id="historyList"><li class="empty-history">Your completed rounds will appear here.</li></ol>
+        </aside>
+    </section>
+    <footer class="footer-note"><span>GRIDLINE / EST. 2024</span><span>BUILT FOR THE NEXT MOVE</span></footer>
+</main>
 <script src="NEWJS.js"></script>
-
 </body>
 </html>

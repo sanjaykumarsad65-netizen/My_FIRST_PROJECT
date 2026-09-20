@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank Invoice / Challan Template</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 40px;
+            background-color: #ffffff;
+        }
+        .document-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #000000;
+            padding: 20px;
+            position: relative;
+            min-height: 950px;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Header Formatting */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #000000;
+            padding-bottom: 15px;
+        }
+        .header h1 {
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 5px 0;
+            font-weight: bold;
+        }
+        .header p {
+            font-size: 13px;
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* Top Meta Blocks (Customer details & Invoice Info) */
+        .meta-container {
+            display: flex;
+            border: 1px solid #000000;
+            margin-bottom: 20px;
+        }
+        .customer-box {
+            width: 55%;
+            border-right: 1px solid #000000;
+            padding: 15px;
+            min-height: 140px;
+        }
+        .meta-box {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+        }
+        .meta-row {
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            font-weight: bold;
+        }
+        .meta-row:first-child {
+            border-bottom: 1px solid #000000;
+            height: 50px;
+        }
+        .meta-row:nth-child(2) {
+            border-bottom: 1px solid #000000;
+            height: 50px;
+        }
+        .meta-row:last-child {
+            height: 40px;
+        }
+
+        /* Items Table Layout */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #000000;
+            flex-grow: 1;
+            margin-bottom: 60px;
+        }
+        .items-table th {
+            border-bottom: 1px solid #000000;
+            border-right: 1px solid #000000;
+            padding: 8px 5px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            background-color: #fcfcfc;
+            text-transform: uppercase;
+        }
+        .items-table th:last-child {
+            border-right: none;
+        }
+        /* Custom column sizing matching 1000300540.jpg */
+        .col-sl { width: 8%; }
+        .col-desc { width: 47%; }
+        .col-box { width: 15%; }
+        .col-rate { width: 13%; }
+        .col-amt { width: 17%; }
+
+        .items-table td {
+            border-right: 1px solid #000000;
+            padding: 10px;
+            height: 45px; /* Creates blank row heights */
+        }
+        .items-table td:last-child {
+            border-right: none;
+        }
+
+        /* Blank filler rows to simulate empty ledger lines */
+        .filler-row td {
+            height: 50px;
+        }
+
+        /* Total Row Styling */
+        .total-row {
+            border-top: 1px solid #000000;
+        }
+        .total-row td {
+            height: 40px !important;
+            padding: 8px 15px;
+        }
+        .total-label {
+            font-size: 12px;
+            font-weight: bold;
+            text-align: right;
+            text-transform: uppercase;
+            border-right: 1px solid #000000 !important;
+        }
+
+        /* Footer / Signatures */
+        .footer-container {
+            margin-top: auto;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-top: 20px;
+        }
+        .signature-box {
+            text-align: center;
+            width: 250px;
+        }
+        .signature-line {
+            border-bottom: 1px dashed #cccccc;
+            margin-bottom: 8px;
+            height: 40px;
+        }
+        .signature-box p {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Print Settings optimization */
+        @media print {
+            body {
+                padding: 0;
+            }
+            .document-container {
+                border: 1px solid #000000;
+                min-height: 98vh;
+            }
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="document-container">
+        
+        <!-- Document Header Header -->
+        <div class="header">
+            <h1>SANJAY KUMAR DAS</h1>
+            <p>1 NO. COLONY, GANGANAGAR, KOL - 132</p>
+        </div>
+
+        <!-- Meta Section (Customer and Invoice IDs) -->
+        <div class="meta-container">
+            <div class="customer-box">
+                <!-- Left blank for manual entry or typing later -->
+            </div>
+            <div class="meta-box">
+                <div class="meta-row">INVOICE NO :&nbsp;</div>
+                <div class="meta-row">DATE :&nbsp;</div>
+                <div class="meta-row">CHALLAN NO :&nbsp;</div>
+            </div>
+        </div>
+
+        <!-- Main Items Table Structure -->
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th class="col-sl">SL NO.</th>
+                    <th class="col-desc">DESCRIPTION</th>
+                    <th class="col-box">DOZZEN</th>
+                    <th class="col-rate">RATE<br>(RS)</th>
+                    <th class="col-amt">AMOUNT</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Standard empty tracking lines -->
+                <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr class="filler-row"><td></td><td></td><td></td><td></td><td></td></tr>
+                
+                <!-- Bottom Aligned Total Block -->
+                <tr class="total-row">
+                    <td colspan="4" class="total-label">TOTAL</td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Footer Sign-off Block -->
+        <div class="footer-container">
+            <div class="signature-box">
+                <div class="signature-line"></div>
+                <p>AUTHORISED SIGNATORY</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

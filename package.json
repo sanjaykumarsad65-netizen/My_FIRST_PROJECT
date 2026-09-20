@@ -1,0 +1,10 @@
+{
+  "name": "my_first_project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tic Tac Toe",
+  "scripts": {
+    "start": "start NEW.html",
+    "dev": "start NEW.html"
+  }
+}
